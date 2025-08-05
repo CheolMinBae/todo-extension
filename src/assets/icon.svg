@@ -1,0 +1,37 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="todoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea"/>
+      <stop offset="100%" style="stop-color:#764ba2"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- 배경 원 -->
+  <circle cx="64" cy="64" r="60" fill="url(#todoGradient)" stroke="white" stroke-width="4"/>
+  
+  <!-- 체크리스트 배경 -->
+  <rect x="32" y="32" width="64" height="64" rx="8" fill="white" opacity="0.9"/>
+  
+  <!-- 체크박스들 -->
+  <rect x="38" y="42" width="8" height="8" rx="2" fill="#667eea"/>
+  <rect x="38" y="54" width="8" height="8" rx="2" fill="none" stroke="#667eea" stroke-width="1.5"/>
+  <rect x="38" y="66" width="8" height="8" rx="2" fill="#667eea"/>
+  <rect x="38" y="78" width="8" height="8" rx="2" fill="none" stroke="#667eea" stroke-width="1.5"/>
+  
+  <!-- 체크마크 -->
+  <path d="M40 45 L42 47 L45 44" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M40 69 L42 71 L45 68" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- 텍스트 라인들 -->
+  <rect x="50" y="43" width="36" height="2" rx="1" fill="#667eea"/>
+  <rect x="50" y="47" width="28" height="1.5" rx="0.75" fill="#aaa"/>
+  
+  <rect x="50" y="55" width="32" height="2" rx="1" fill="#aaa"/>
+  <rect x="50" y="59" width="24" height="1.5" rx="0.75" fill="#ddd"/>
+  
+  <rect x="50" y="67" width="30" height="2" rx="1" fill="#667eea"/>
+  <rect x="50" y="71" width="20" height="1.5" rx="0.75" fill="#aaa"/>
+  
+  <rect x="50" y="79" width="34" height="2" rx="1" fill="#aaa"/>
+  <rect x="50" y="83" width="26" height="1.5" rx="0.75" fill="#ddd"/>
+</svg>

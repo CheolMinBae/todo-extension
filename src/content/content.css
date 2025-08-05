@@ -1,0 +1,73 @@
+/* Content Script CSS - 웹 페이지에 삽입되는 스타일 */
+
+#todo-extension-pinned-container {
+  /* 기본 스타일은 JavaScript에서 인라인으로 적용됨 */
+}
+
+#todo-extension-pinned-container * {
+  box-sizing: border-box;
+}
+
+/* 스크롤바 스타일 */
+#todo-pinned-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+#todo-pinned-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+#todo-pinned-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+#todo-pinned-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 애니메이션 효과 */
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+#todo-extension-pinned-container {
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+/* 호버 효과 */
+#todo-extension-pinned-container .todo-item:hover {
+  transform: translateX(-2px);
+  transition: transform 0.2s ease;
+}
+
+/* 포커스 효과 */
+#todo-extension-pinned-container input[type="checkbox"]:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* 반응형 조정 */
+@media (max-width: 768px) {
+  #todo-extension-pinned-container {
+    width: 280px !important;
+    max-height: 350px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #todo-extension-pinned-container {
+    width: calc(100vw - 40px) !important;
+    max-width: 280px !important;
+    left: 20px !important;
+    right: 20px !important;
+  }
+}
