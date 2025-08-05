@@ -4,6 +4,18 @@ import { ko } from 'date-fns/locale';
 import TodoItem from '../components/TodoItem';
 import { StorageManager } from '../utils/storage';
 
+// 안전한 메시지 전송 헬퍼 함수
+const safeSendMessage = (tabId, message, callback = null) => {
+  safeSendMessage(tabId, message, (response) => {
+    if (chrome.runtime.lastError) {
+      // content script가 없거나 준비되지 않은 경우 - 조용히 무시
+      console.log('Content script not ready for tab:', tabId, chrome.runtime.lastError.message);
+    } else if (callback) {
+      callback(response);
+    }
+  });
+};
+
 const App = () => {
   const [selectedDate, setSelectedDate] = useState(format(new Date(), 'yyyy-MM-dd'));
   const [todoText, setTodoText] = useState('');
@@ -74,14 +86,9 @@ const App = () => {
       if (isPinned) {
         chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
           if (tabs[0]) {
-            chrome.tabs.sendMessage(tabs[0].id, { 
+            safeSendMessage(tabs[0].id, { 
               type: 'UPDATE_PINNED_TODOS', 
               todos: [...todos, newTodo] 
-            }, (response) => {
-              if (chrome.runtime.lastError) {
-                // content script가 없거나 준비되지 않은 경우 - 무시
-                console.log('Content script not ready:', chrome.runtime.lastError.message);
-              }
             });
           }
         });
@@ -117,7 +124,7 @@ const App = () => {
       if (isPinned) {
         chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
           if (tabs[0]) {
-            chrome.tabs.sendMessage(tabs[0].id, { 
+            safeSendMessage(tabs[0].id, { 
               type: 'UPDATE_PINNED_TODOS', 
               todos: updatedTodos 
             });
@@ -156,7 +163,7 @@ const App = () => {
       if (isPinned) {
         chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
           if (tabs[0]) {
-            chrome.tabs.sendMessage(tabs[0].id, { 
+            safeSendMessage(tabs[0].id, { 
               type: 'UPDATE_PINNED_TODOS', 
               todos: updatedTodos 
             });
@@ -187,7 +194,7 @@ const App = () => {
       if (isPinned) {
         chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
           if (tabs[0]) {
-            chrome.tabs.sendMessage(tabs[0].id, { 
+            safeSendMessage(tabs[0].id, { 
               type: 'UPDATE_PINNED_TODOS', 
               todos: updatedTodos 
             });
@@ -210,7 +217,7 @@ const App = () => {
       chrome.tabs.query({}, (tabs) => {
         tabs.forEach(tab => {
           if (tab.id) {
-            chrome.tabs.sendMessage(tab.id, { 
+            safeSendMessage(tab.id, { 
               type: newPinStatus ? 'SHOW_PINNED_TODOS' : 'HIDE_PINNED_TODOS',
               todos: newPinStatus ? todos : []
             });
